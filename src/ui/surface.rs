@@ -102,11 +102,20 @@ impl OutputView {
         fixed.set_vexpand(true);
         actual.set_child(Some(&fixed));
 
+        let focus_ctrl = gtk::EventControllerFocus::new();
+        let weak_for_focus = host.clone();
+        focus_ctrl.connect_leave(move |_| {
+            if let Some(host) = weak_for_focus.upgrade() {
+                host.clear_selection();
+            }
+        });
+        actual.add_controller(focus_ctrl);
+
         let keys = gtk::EventControllerKey::new();
         keys.set_propagation_phase(gtk::PropagationPhase::Capture);
-        let weak_host = host.clone();
+        let weak_for_keys = host.clone();
         keys.connect_key_pressed(move |_, key, _, state| {
-            if let Some(host) = weak_host.upgrade() {
+            if let Some(host) = weak_for_keys.upgrade() {
                 host.handle_key(key, state)
             } else {
                 Propagation::Proceed

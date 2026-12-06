@@ -1,0 +1,4 @@
+#!/bin/bash
+
+cargo build --release
+install -Dm755 target/release/tessera ~/.local/bin/tessera
