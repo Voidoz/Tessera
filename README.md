@@ -1,4 +1,12 @@
+<div align="center">
+
 # Tessera
+
+<a href="https://0rwx.com">
+  <img src="docs/AI-W-dark.svg" alt="AI:W" width="50" height="50">
+</a>
+
+</div>
 
 A small Wayland **desktop icon host** whose only job is to show the contents of
 `~/Desktop` across all of your monitors.
